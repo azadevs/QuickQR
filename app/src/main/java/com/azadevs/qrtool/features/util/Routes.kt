@@ -1,4 +1,4 @@
-package com.azadevs.qrtool.app.navigation
+package com.azadevs.qrtool.features.util
 
 import kotlinx.serialization.Serializable
 

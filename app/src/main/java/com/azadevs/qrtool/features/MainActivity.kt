@@ -1,10 +1,10 @@
-package com.azadevs.qrtool.app
+package com.azadevs.qrtool.features
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.azadevs.qrtool.app.navigation.AppNavGraph
+import com.azadevs.qrtool.features.util.AppNavGraph
 import com.azadevs.qrtool.core.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {

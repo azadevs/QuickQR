@@ -1,6 +1,7 @@
 package com.azadevs.qrtool.app
 
 import android.app.Application
+import com.azadevs.qrtool.di.appModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
@@ -13,6 +14,7 @@ class QrApp : Application() {
         super.onCreate()
         startKoin {
             androidContext(this@QrApp)
+            modules(appModule)
         }
     }
 }

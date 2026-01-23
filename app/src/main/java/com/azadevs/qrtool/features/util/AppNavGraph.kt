@@ -1,4 +1,4 @@
-package com.azadevs.qrtool.app.navigation
+package com.azadevs.qrtool.features.util
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
@@ -18,7 +18,11 @@ fun AppNavGraph() {
         startDestination = ScanScreenRoute,
     ) {
         composable<ScanScreenRoute> {
-            ScanScreen()
+            ScanScreen(
+                onGoCreate = {  },
+                onGoHistory = {  },
+                onGoSettings = {  }
+            )
         }
     }
 }
