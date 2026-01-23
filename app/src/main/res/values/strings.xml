@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">QR Code Generator &amp; Scanner</string>
+    <string name="clear">Clear</string>
+    <string name="enter_text_or_link_to_generate_qr_code">Enter text or link to generate QR code</string>
+    <string name="qr_preview">QR Preview</string>
+    <string name="generate">Generate</string>
+    <string name="create_qr">Create QR</string>
+    <string name="back">Back</string>
+    <string name="history">History</string>
+    <string name="settings">Settings</string>
+    <string name="scan_qr">Scan QR</string>
+    <string name="camera_permission_required">Camera permission required</string>
+    <string name="please_grant_camera_permission_to_scan_qr_codes">Please grant camera permission to scan QR codes</string>
+    <string name="scan_qr_code">Scan QR code</string>
+    <string name="text_or_link">Text or Link</string>
+    <string name="scan">Scan</string>
+    <string name="create">Create</string>
+    <string name="history_is_empty">History is empty</string>
+    <string name="copy">Copy</string>
+    <string name="open">Open</string>
+    <string name="share">Share</string>
+    <string name="cancel">Cancel</string>
+    <string name="clear_history_desc">Do you want to clear history?</string>
+    <string name="allow_camera">Allow Camera</string>
 </resources>

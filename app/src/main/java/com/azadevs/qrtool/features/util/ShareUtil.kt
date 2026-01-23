@@ -7,6 +7,10 @@ import androidx.core.content.FileProvider
 import com.azadevs.qrtool.R
 import java.io.File
 import java.io.FileOutputStream
+/**
+ * Created by : Azamat Kalmurzaev
+ * 23/01/26
+ */
 
 object ShareUtil {
 
@@ -31,6 +35,6 @@ object ShareUtil {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
 
-        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_qr)))
+        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share)))
     }
 }

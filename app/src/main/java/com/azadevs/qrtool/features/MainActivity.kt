@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.azadevs.qrtool.core.ui.theme.AppTheme
-import com.azadevs.qrtool.features.util.AppNavGraph
+import com.azadevs.qrtool.features.main.MainScaffold
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AppTheme {
-                AppNavGraph()
+                MainScaffold()
             }
         }
     }

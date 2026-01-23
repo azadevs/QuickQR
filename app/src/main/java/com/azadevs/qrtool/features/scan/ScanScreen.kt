@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -12,11 +13,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -31,6 +30,7 @@ import com.azadevs.qrtool.features.scan.component.CameraPreview
 import com.azadevs.qrtool.features.scan.component.ResultCard
 import com.azadevs.qrtool.features.scan.component.rememberCameraPermissionState
 import com.azadevs.qrtool.features.scan.viewmodel.ScanViewModel
+import com.azadevs.qrtool.features.util.QrAnalyzer
 import org.koin.androidx.compose.koinViewModel
 
 /**
@@ -41,9 +41,6 @@ import org.koin.androidx.compose.koinViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScanScreen(
-    onGoCreate: () -> Unit,
-    onGoHistory: () -> Unit,
-    onGoSettings: () -> Unit,
     viewModel: ScanViewModel = koinViewModel()
 ) {
     val (hasPermission, requestPermission) = rememberCameraPermissionState()
@@ -53,17 +50,10 @@ fun ScanScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.scan_qr)) },
-                actions = {
-                    TextButton(onClick = onGoHistory) { Text(stringResource(R.string.history)) }
-                    TextButton(onClick = onGoSettings) { Text(stringResource(R.string.settings)) }
-                }
+                windowInsets = WindowInsets(0)
             )
-        },
-        floatingActionButton = {
-            FloatingActionButton(onClick = onGoCreate) { Text("+") }
         }
     ) { padding ->
-
         if (!hasPermission) {
             PermissionUi(
                 modifier = Modifier.padding(padding),
@@ -71,10 +61,8 @@ fun ScanScreen(
             )
             return@Scaffold
         }
-
         Box(
             modifier = Modifier
-                .padding(padding)
                 .fillMaxSize()
         ) {
             val analyzer = remember {
@@ -113,12 +101,15 @@ private fun PermissionUi(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(stringResource(R.string.camera_permission_required), style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(R.string.camera_permission_required),
+            style = MaterialTheme.typography.titleMedium
+        )
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.please_grant_camera_permission_to_scan_qr_codes))
         Spacer(Modifier.height(16.dp))
         Button(onClick = onRequest) {
-            Text("Allow Camera")
+            Text(stringResource(R.string.allow_camera))
         }
     }
 }

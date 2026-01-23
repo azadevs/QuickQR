@@ -9,3 +9,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 object ScanScreenRoute
+
+@Serializable
+object CreateScreenRoute
+
+@Serializable
+object HistoryScreenRoute
+

@@ -36,7 +36,7 @@ fun CameraPreview(
             val cameraProvider = cameraProviderFuture.get()
 
             val preview = Preview.Builder().build().apply {
-                setSurfaceProvider(previewView.surfaceProvider)
+                surfaceProvider = previewView.surfaceProvider
             }
 
             val analysis = ImageAnalysis.Builder()
