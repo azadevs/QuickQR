@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.azadevs.qrtool.features.util.AppNavGraph
 import com.azadevs.qrtool.core.ui.theme.AppTheme
+import com.azadevs.qrtool.features.util.AppNavGraph
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
