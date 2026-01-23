@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import com.google.mlkit.vision.barcode.BarcodeScanning
-import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 
 /**
@@ -32,11 +31,10 @@ class QrAnalyzer(
 
         scanner.process(image)
             .addOnSuccessListener { barcodes ->
-                val value = barcodes
-                    .firstOrNull { it.valueType == Barcode.TYPE_TEXT || it.valueType == Barcode.TYPE_URL }
-                    ?.rawValue
-
-                if (!value.isNullOrBlank()) onDetected(value)
+                val value = barcodes.firstOrNull()?.rawValue
+                if (!value.isNullOrBlank()) {
+                    onDetected(value)
+                }
             }
             .addOnFailureListener {
             }

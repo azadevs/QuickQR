@@ -1,9 +1,5 @@
 package com.azadevs.qrtool.features.scan.component
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,8 +15,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
+import com.azadevs.qrtool.R
+import com.azadevs.qrtool.features.util.QrUtils
 
 @Composable
 fun ResultCard(
@@ -52,34 +50,26 @@ fun ResultCard(
             Text(value, style = MaterialTheme.typography.bodyMedium)
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { copyToClipboard(context, value) }) { Text("Copy") }
+                Button(onClick = {
+                    QrUtils.copy(
+                        context,
+                        value
+                    )
+                }) { Text(stringResource(R.string.copy)) }
 
-                OutlinedButton(onClick = { openIfUrl(context, value) }) { Text("Open") }
+                OutlinedButton(onClick = { QrUtils.openIfUrl(context, value) }) {
+                    Text(
+                        stringResource(R.string.open)
+                    )
+                }
 
-                OutlinedButton(onClick = { shareText(context, value) }) { Text("Share") }
+                OutlinedButton(onClick = {
+                    QrUtils.share(
+                        context,
+                        value
+                    )
+                }) { Text(stringResource(R.string.share)) }
             }
         }
     }
-}
-
-private fun copyToClipboard(context: Context, text: String) {
-    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    cm.setPrimaryClip(ClipData.newPlainText("qr", text))
-}
-
-private fun openIfUrl(context: Context, text: String) {
-    val uri = runCatching { text.toUri() }.getOrNull() ?: return
-    val isWeb = uri.scheme == "http" || uri.scheme == "https"
-    if (!isWeb) return
-
-    val intent = Intent(Intent.ACTION_VIEW, uri)
-    context.startActivity(intent)
-}
-
-private fun shareText(context: Context, text: String) {
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "text/plain"
-        putExtra(Intent.EXTRA_TEXT, text)
-    }
-    context.startActivity(Intent.createChooser(intent, "Share"))
 }

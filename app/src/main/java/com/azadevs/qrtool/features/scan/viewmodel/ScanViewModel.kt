@@ -21,16 +21,13 @@ class ScanViewModel(
     private val _result = MutableStateFlow<String?>(null)
     val result: StateFlow<String?> = _result.asStateFlow()
     private var lastSavedValue: String? = null
-    private var lastSavedAt: Long = 0L
 
     fun onQrDetected(value: String) {
         _result.value = value
         val now = System.currentTimeMillis()
         val sameAsLast = (value == lastSavedValue)
-        val tooSoon = (now - lastSavedAt) < 1200
-        if (sameAsLast && tooSoon) return
+        if (sameAsLast) return
         lastSavedValue = value
-        lastSavedAt = now
         viewModelScope.launch {
             historyRepository.upsert(
                 HistoryEntity(
