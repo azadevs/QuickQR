@@ -12,11 +12,12 @@ materialIconsExtended = "1.7.8"
 navigation = "2.8.5"
 koin = "4.0.2"
 room = "2.6.1"
-camerax = "1.4.1"
-mlkit = "17.2.0"
+camerax = "1.5.2"
+mlkit = "17.3.0"
 ksp = "2.0.21-1.0.25"
 navigationCompose = "2.9.6"
-zxing = "3.5.3"
+zxing = "3.5.4"
+core-splashscreen = "1.2.0"
 
 [libraries]
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
@@ -46,6 +47,7 @@ camerax-view = { group = "androidx.camera", name = "camera-view", version.ref = 
 mlkit-barcode = { group = "com.google.mlkit", name = "barcode-scanning", version.ref = "mlkit" }
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "core-splashscreen" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

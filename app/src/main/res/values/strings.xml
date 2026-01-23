@@ -10,7 +10,7 @@
     <string name="settings">Settings</string>
     <string name="scan_qr">Scan QR</string>
     <string name="camera_permission_required">Camera permission required</string>
-    <string name="please_grant_camera_permission_to_scan_qr_codes">Please grant camera permission to scan QR codes</string>
+    <string name="permission_desc">Please grant camera permission to scan QR codes</string>
     <string name="scan_qr_code">Scan QR code</string>
     <string name="text_or_link">Text or Link</string>
     <string name="scan">Scan</string>
