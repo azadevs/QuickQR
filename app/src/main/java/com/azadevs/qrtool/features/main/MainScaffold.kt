@@ -12,9 +12,12 @@ import com.azadevs.qrtool.features.create.CreateScreen
 import com.azadevs.qrtool.features.history.HistoryScreen
 import com.azadevs.qrtool.features.main.component.AppBottomBar
 import com.azadevs.qrtool.features.scan.ScanScreen
+import com.azadevs.qrtool.features.settings.SettingsScreen
 import com.azadevs.qrtool.features.util.CreateScreenRoute
 import com.azadevs.qrtool.features.util.HistoryScreenRoute
 import com.azadevs.qrtool.features.util.ScanScreenRoute
+import com.azadevs.qrtool.features.util.SettingsScreenRoute
+
 /**
  * Created by : Azamat Kalmurzaev
  * 23/01/26
@@ -52,6 +55,9 @@ fun MainScaffold() {
             }
             composable<HistoryScreenRoute> {
                 HistoryScreen()
+            }
+            composable<SettingsScreenRoute> {
+                SettingsScreen()
             }
         }
     }

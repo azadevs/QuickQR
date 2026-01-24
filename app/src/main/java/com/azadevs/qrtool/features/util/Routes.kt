@@ -16,3 +16,7 @@ object CreateScreenRoute
 @Serializable
 object HistoryScreenRoute
 
+@Serializable
+object SettingsScreenRoute
+
+
