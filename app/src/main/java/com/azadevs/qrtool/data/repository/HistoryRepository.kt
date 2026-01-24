@@ -2,6 +2,7 @@ package com.azadevs.qrtool.data.repository
 
 import com.azadevs.qrtool.data.local.dao.HistoryDao
 import com.azadevs.qrtool.data.local.model.HistoryEntity
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Created by : Azamat Kalmurzaev
@@ -12,7 +13,8 @@ class HistoryRepository(
 ) {
     suspend fun upsert(entity: HistoryEntity) = dao.upsert(entity)
 
-    suspend fun getAll(): List<HistoryEntity> = dao.getAll()
+    fun getAll(): Flow<List<HistoryEntity>> = dao.getAll()
 
-    suspend fun getById(id: Int): HistoryEntity = dao.getById(id)
+    suspend fun clear() = dao.clear()
+
 }

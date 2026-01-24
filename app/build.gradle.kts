@@ -73,5 +73,6 @@ dependencies {
     implementation(libs.zxing.core)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.datastore)
 
 }

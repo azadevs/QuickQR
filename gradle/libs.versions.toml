@@ -18,6 +18,7 @@ ksp = "2.0.21-1.0.25"
 navigationCompose = "2.9.6"
 zxing = "3.5.4"
 core-splashscreen = "1.2.0"
+datastore = "1.2.0"
 
 [libraries]
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
@@ -48,6 +49,7 @@ mlkit-barcode = { group = "com.google.mlkit", name = "barcode-scanning", version
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "core-splashscreen" }
+androidx-datastore = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
