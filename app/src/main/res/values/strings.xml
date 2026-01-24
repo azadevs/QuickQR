@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">QR Code Generator &amp; Scanner</string>
+    <string name="app_name">QuickQR</string>
     <string name="clear">Clear</string>
     <string name="enter_text_or_link_to_generate_qr_code">Enter text or link to generate QR code</string>
     <string name="qr_preview">QR Preview</string>
@@ -22,4 +22,13 @@
     <string name="cancel">Cancel</string>
     <string name="clear_history_desc">Do you want to clear history?</string>
     <string name="allow_camera">Allow Camera</string>
+    <string name="system">System</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="vibration_on_scan">Vibration on scan</string>
+    <string name="sound_on_scan">Sound on scan</string>
+    <string name="appearance">Appearance</string>
+    <string name="scan_behavior">Scan behavior</string>
+    <string name="auto_open_links">Auto open links</string>
+    <string name="play_Store_name">QR Code Generator &amp; Scanner</string>
 </resources>

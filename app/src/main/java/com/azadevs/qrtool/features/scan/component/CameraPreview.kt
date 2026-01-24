@@ -21,15 +21,17 @@ import androidx.core.content.ContextCompat
 @Composable
 fun CameraPreview(
     modifier: Modifier = Modifier,
-    analyzer: ImageAnalysis.Analyzer
+    analyzer: ImageAnalysis.Analyzer,
+    isFlashOn: Boolean
 ) {
     val context = LocalContext.current
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     val previewView = remember { PreviewView(context) }
+    val cameraRef =
+        remember { androidx.compose.runtime.mutableStateOf<androidx.camera.core.Camera?>(null) }
 
     DisposableEffect(Unit) {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
-
         val executor = ContextCompat.getMainExecutor(context)
 
         val listener = Runnable {
@@ -48,12 +50,13 @@ fun CameraPreview(
 
             try {
                 cameraProvider.unbindAll()
-                cameraProvider.bindToLifecycle(
+                val camera = cameraProvider.bindToLifecycle(
                     lifecycleOwner,
                     CameraSelector.DEFAULT_BACK_CAMERA,
                     preview,
                     analysis
                 )
+                cameraRef.value = camera
             } catch (e: Exception) {
                 Log.e("CameraPreview", "Camera bind failed", e)
             }
@@ -67,6 +70,9 @@ fun CameraPreview(
                 provider.unbindAll()
             }
         }
+    }
+    androidx.compose.runtime.LaunchedEffect(isFlashOn) {
+        cameraRef.value?.cameraControl?.enableTorch(isFlashOn)
     }
 
     AndroidView(

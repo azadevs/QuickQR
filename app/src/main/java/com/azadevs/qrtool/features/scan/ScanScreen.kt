@@ -1,11 +1,19 @@
 package com.azadevs.qrtool.features.scan
 
 import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FlashOff
+import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -14,11 +22,15 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.azadevs.qrtool.R
 import com.azadevs.qrtool.features.scan.component.CameraPreview
 import com.azadevs.qrtool.features.scan.component.PermissionUi
@@ -50,6 +62,9 @@ fun ScanScreen(
     val (hasPermission, requestPermission) = rememberCameraPermissionState()
     val result by viewModel.result.collectAsState()
     val context = LocalContext.current
+    var flashOn by remember {
+        mutableStateOf(false)
+    }
 
     Scaffold(
         topBar = {
@@ -72,6 +87,9 @@ fun ScanScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .padding(
+                    top = padding.calculateTopPadding()
+                )
         ) {
             val analyzer = remember {
                 QrAnalyzer { value ->
@@ -81,10 +99,38 @@ fun ScanScreen(
 
             CameraPreview(
                 modifier = Modifier.fillMaxSize(),
-                analyzer = analyzer
+                analyzer = analyzer,
+                flashOn
             )
 
             ScanOverlay(modifier = Modifier.fillMaxSize())
+
+            Box(
+                modifier = Modifier
+                    .padding(12.dp)
+                    .clip(CircleShape)
+                    .clickable(
+                        onClick = {
+                            flashOn = !flashOn
+                        }
+                    )
+                    .background(
+                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        shape = CircleShape
+                    )
+                    .padding(8.dp)
+                    .align(Alignment.TopEnd),
+            ) {
+                Icon(
+                    imageVector = if (flashOn)
+                        Icons.Filled.FlashOn
+                    else
+                        Icons.Filled.FlashOff,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
 
             if (result != null) {
                 ResultCard(
