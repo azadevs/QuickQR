@@ -1,5 +1,11 @@
 # QuickQR
 
+![Kotlin](https://img.shields.io/badge/Kotlin-1E1E1E?style=for-the-badge&logo=kotlin)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-1E1E1E?style=for-the-badge&logo=jetpackcompose)
+![CameraX](https://img.shields.io/badge/CameraX-1E1E1E?style=for-the-badge)
+![MVVM](https://img.shields.io/badge/Architecture-MVVM-1E1E1E?style=for-the-badge)
+![Material 3](https://img.shields.io/badge/Material%203-1E1E1E?style=for-the-badge)
+
 A modern, lightweight QR code scanner and generator built with **Jetpack Compose** and **CameraX**.
 
 QuickQr focuses on performance, clean architecture, and smooth real-time camera processing while maintaining a minimal and intuitive user experience.
