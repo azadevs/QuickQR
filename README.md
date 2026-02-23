@@ -1,11 +1,10 @@
 # QuickQR
 
-![Kotlin](https://img.shields.io/badge/Kotlin-1E1E1E?style=for-the-badge&logo=kotlin)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-1E1E1E?style=for-the-badge&logo=jetpackcompose)
-![CameraX](https://img.shields.io/badge/CameraX-1E1E1E?style=for-the-badge)
-![MVVM](https://img.shields.io/badge/Architecture-MVVM-1E1E1E?style=for-the-badge)
-![Material 3](https://img.shields.io/badge/Material%203-1E1E1E?style=for-the-badge)
-![Koin](https://img.shields.io/badge/Koin-DI-1E1E1E?style=for-the-badge)
+![Kotlin](https://img.shields.io/badge/Kotlin-1.9+-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=android&logoColor=white)
+![CameraX](https://img.shields.io/badge/CameraX-Real--time-0A84FF?logo=camera&logoColor=white)
+![MVVM](https://img.shields.io/badge/Architecture-MVVM-FF6F00?logo=dependabot&logoColor=white)
+![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
 
 A modern, lightweight QR code scanner and generator built with **Jetpack Compose** and **CameraX**.
 
