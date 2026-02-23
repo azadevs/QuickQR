@@ -5,6 +5,7 @@
 ![CameraX](https://img.shields.io/badge/CameraX-1E1E1E?style=for-the-badge)
 ![MVVM](https://img.shields.io/badge/Architecture-MVVM-1E1E1E?style=for-the-badge)
 ![Material 3](https://img.shields.io/badge/Material%203-1E1E1E?style=for-the-badge)
+![Koin](https://img.shields.io/badge/Koin-DI-1E1E1E?style=for-the-badge)
 
 A modern, lightweight QR code scanner and generator built with **Jetpack Compose** and **CameraX**.
 
@@ -72,3 +73,9 @@ This project is part of my Android portfolio and demonstrates:
 - Real-time frame analysis
 - Clean architecture principles
 - Production-ready project structure
+
+---
+
+## 📲 Availability
+
+The app will be available on Google Play soon.
