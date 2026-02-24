@@ -80,7 +80,7 @@ This project is part of my Android portfolio and demonstrates:
 Clone the repository:
 
 ```bash
-git clone https://github.com/azadevs/Unitix.git
+git clone https://github.com/azadevs/QuickQR.git
 ```
 
 ---
