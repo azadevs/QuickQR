@@ -88,3 +88,5 @@ git clone https://github.com/azadevs/QuickQR.git
 ## 📲 Availability
 
 The app will be available on Google Play soon.
+
+
