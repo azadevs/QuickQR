@@ -8,7 +8,7 @@
 
 A modern, lightweight QR code scanner and generator built with **Jetpack Compose** and **CameraX**.
 
-QuickQr focuses on performance, clean architecture, and smooth real-time camera processing while maintaining a minimal and intuitive user experience.
+QuickQR focuses on performance, clean architecture, and smooth real-time camera processing while maintaining a minimal and intuitive user experience.
 
 ---
 
